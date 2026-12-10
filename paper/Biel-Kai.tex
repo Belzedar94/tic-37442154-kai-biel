@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,caption,fancyhdr,xcolor}
+\usepackage{microtype}
+\definecolor{ocean}{HTML}{165675}
+\definecolor{ink}{HTML}{142E41}
+\usepackage[colorlinks=true,urlcolor=ocean,citecolor=ocean,linkcolor=ocean,pdftitle={Locating two TESS transit signals in wide stellar pairs with Gaia DR4}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{ocean} TRANSITS IN WIDE STELLAR PAIRS}
+\fancyhead[R]{\sffamily\footnotesize\color{ink} TIC 364028341 \quad / \quad TIC 37442154}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Draft for author review \quad 3 December 2026}
+\fancyfoot[R]{\sffamily\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false,skip=4pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\secx}[1]{\par\addvspace{11pt}\noindent{\sffamily\bfseries\large\color{ink}#1}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\subx}[1]{\par\addvspace{6pt}\noindent{\bfseries #1}\enspace\ignorespaces}
+\newcommand{\ta}{TIC\,364028341}
+\newcommand{\tb}{TIC\,37442154}
+\newcommand{\mj}{M_{\rm Jup}}
+\newcommand{\rj}{R_{\rm Jup}}
+\newcommand{\kms}{\mathrm{km\,s^{-1}}}
+\newcommand{\arc}{^{\prime\prime}}
+\newcommand{\fig}[2]{\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{#1.png}\caption{#2}\end{figure}}
+\raggedbottom
+\renewcommand{\topfraction}{.90}
+\renewcommand{\bottomfraction}{.72}
+\renewcommand{\textfraction}{.1}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\clubpenalty=10000\widowpenalty=10000
+\renewcommand{\baselinestretch}{1.04}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1em\href{#1}{#2}}
+\begin{document}
+\noindent{\LARGE\bfseries\color{ink} Locating two TESS transit signals in wide\\[4pt] stellar pairs with Gaia DR4}\par
+\medskip
+\noindent{\large David Jim\'enez Alba}\par
+\smallskip
+\noindent{\small\itshape Draft manuscript. Author review pending.}\par
+\secx{Abstract}
+A transit in a TESS aperture containing two stars of similar brightness can be assigned to the wrong star even when its period is well determined. We used Gaia DR4 photometry and one TESS sector per field to predict dimmings in two wide pairs. In ten other sectors, the flux fell in all eight usable windows for \ta{} and all 57 for \tb{}. The TESS periods are $4.687300\pm0.000010$ and $3.099665\pm0.000004$\,d. Six Gaia $G$ visits favour \ta{} over its neighbour $6.41\arc$ away. Four of these visits contributed to target selection. For \tb{}, two Gaia visits dominate the depth estimate. In 1,173 paired ground-based exposures, the flux of \tb{} relative to its neighbour $14.36\arc$ away falls by $0.98\pm0.22$\% at the predicted times. We detect no reflex motion in 68 Gaia velocities of \ta{}. For \tb{}, the TESS profile admits an eclipse on a source providing only 5--7\% of the aperture light. We identify two transit candidates. An unresolved eclipsing binary remains possible in each system.
+\secx{1\quad Introduction}
+\tb{} and its visual companion differ by only 0.036\,mag in $G$. Were the same fraction of either star obscured, a large aperture enclosing both would record almost the same loss of light. The stars lie $14.36\arc$ apart. The corresponding separation for \ta{} is $6.41\arc$, and a periodic signal appears in the TESS light curves extracted at both positions.
+
+The distinction matters even when the ephemeris is secure. In Kepler-14, light from the visual companion altered both the transit depth and the measured radial-velocity amplitude (Buchhave et al. 2011). Panahi et al. (2022, their Sect.~3.2.3) showed that Gaia photometry can identify the eclipsed component of a pair blended by TESS. They applied this test to TOI-3722 using the timing information from TESS.
+
+Here we start with a sample of wide pairs and use resolved dimmings to select stars for a period search. This use of Gaia photometry precludes counting it again as independent evidence for the detections. We therefore first test the predicted times in TESS sectors withheld from the search. We then ask which of the two catalogued stars fades, and what constraints the light curves and spectra place on the eclipsing body. We use \emph{Biel} and \emph{Kai} as informal labels for the signals at \ta{} and \tb{}, respectively.
+\secx{2\quad Target selection and photometry}
+The parent list comprises 13,089 wide pairs of similar optical colour drawn from the catalogue of El-Badry, Rix \& Heintz (2021). We matched the components to Gaia DR4 (ESA \& DPAC 2026) and retained 25,728 stars with at least 25 usable $G$ transits across the focal plane. We required positive flux, at least five contributing astrometric-field CCDs and clean processing flags as specified in the accompanying code. We converted barycentric Gaia times from TCB to TDB.
+
+We ranked each component by the depth and recurrence of short dimmings. A visit entered the ranking if the flux deficit was between 0.28 and 6.5\% and exceeded 3.5 times the larger of the empirical scatter and the estimated visit error. When a companion measurement was available, we rejected visits in which the absolute flux excursion of the companion exceeded both 45\% of the target deficit and three times its own scatter. We also gave weight to simultaneous $G_{\rm BP}$ and $G_{\rm RP}$ deficits. The dispersed images are more susceptible to contamination, so we excluded these bands from the host assignment.
+
+We retrieved one TESS--Gaia Light Curve (TGLC, Han \& Brandt 2023) for 2,232 stars selected by this ranking or by association with a known system, and for 7,554 additional low-scatter stars. We subtracted a running median spanning about 1.1\,d and searched the quieter of the aperture and PSF series with box least squares (Kov\'acs et al. 2002). We sampled 4,300 frequencies over periods of 0.55--13.5\,d. We refined up to four peaks per star above a nominal depth signal-to-noise ratio of six. At least one peak survived the coverage and repetition cuts for 1,795 and 6,183 stars, respectively. We inspected the dips, the alternative extraction and the Gaia photometry. Both targets came from the first group. The final choice was subjective and precludes an occurrence-rate estimate.
+\begin{table}[htbp]
+\caption{Stellar and orbital parameters. Coordinates and source identifiers refer to Gaia DR4. Errors on the ephemerides and durations are internal to the TESS fit.}
+\centering\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Quantity & \ta{} (Biel) & \tb{} (Kai)\\
+\midrule
+Gaia DR4 source & 4551022839491104384 & 2898028981116021376\\
+Right ascension (deg) & 267.268413 & 92.458195\\
+Declination (deg) & $+18.052332$ & $-27.772750$\\
+$G$ (mag) & 11.863 & 14.407\\
+Parallax (mas) & $1.8699\pm0.0057$ & $1.1329\pm0.0118$\\
+Companion TIC & 364028342 & 37442158\\
+Companion $G$ (mag) & 12.558 & 14.372\\
+Separation (arcsec) & 6.41 & 14.36\\
+Adopted $M_\star/M_\odot$, $R_\star/R_\odot$ & 1.358,\ 1.809 & 1.039,\ 1.064\\
+\midrule
+$P$ (d) & $4.687300\pm0.000010$ & $3.099665\pm0.000004$\\
+$T_0$ (BJD$_{\rm TDB}-2457000$) & $2758.3639\pm0.0013$ & $2215.0587\pm0.0021$\\
+Trapezoid duration (h) & $4.125\pm0.091$ & $2.29\pm0.12$\\
+TESS aperture depth (ppm) & $3351\pm93$ & $6080\pm300$\\
+Gaia $G$ depth (ppm) & $6423\pm711$ & $10073\pm1674$\\
+\bottomrule
+\end{tabular*}\par
+\smallskip\raggedright\footnotesize
+TESS depths use the original predictions in withheld sectors. The $G$ depths use revised TESS times and are conditional on selection. Stellar masses and radii are Gaia FLAME estimates, held fixed below. The DR3 identifier of \ta{} was 4551022839486360960.
+\end{table}
+\secx{3\quad Recovery in other TESS sectors}
+After inspecting the light curves we used the peaks nearest 4.688 and 3.100\,d. We fitted a trapezoid to each discovery light curve and the Gaia $G$ observations, allowing different depths. The Gaia fit included a Gaussian penalty centred on a selected dip, with width 25\% of its depth. Sector 53 and Gaia gave $P=4.6873714$\,d for \ta{}. Sector 33 and Gaia gave $P=3.0996721$\,d for \tb{}. We recorded these solutions locally before extracting the other sectors (Appendix~A). No discovery light curve within 5 arcmin of either target used any of its test sectors. We treated a shift exceeding half a duration as a timing failure. This was a retrospective split of public data.
+
+We extracted $9\times9$ pixel images from the TESS full-frame data with TESScut. We retained quality-zero cadences, estimated the background outside 3.3 pixels and weighted the active pixels with a Gaussian of width 1.05 pixels centred on the target. Within 2.35 durations of each predicted event we fitted a straight line to data more than 0.78 durations from the predicted centre. We required at least three points during transit and three in each baseline, followed by clipping of baseline outliers and a minimum template weight. The fitted depth could have either sign.
+
+\fig{transits}{Withheld TESS sectors folded on the revised ephemerides. Points are weighted means in 34 bins over the plotted interval. Bars propagate local photometric scatter. The line shows the exposure-averaged trapezoid, scaled per sector and binned with the data. The profiles include light from neighbouring stars.}
+
+We measured eight events for \ta{} in sectors 26, 79 and 80 and 57 for \tb{} in sectors 6, 87, 98 and 107--110 (Fig.~1). At the original ephemerides every depth was positive. Eight and 28 depths, respectively, exceeded three times their individual errors. The largest absolute shifts were 21.8 and 18.9\,min, within the adopted tolerances of 121 and 67\,min.
+
+For a control we shifted the predicted times by the same fraction of a period in every withheld sector and repeated the baseline fits and event cuts. The ratios of combined depth to internal error were 36.2 and 20.3 at the predicted times. The largest positive ratios at 201 evenly spaced shifts from 0.15 to 0.85 cycles were 2.83 and 2.88. The windows overlap and their number varies with phase. These ratios do not give a survey false-alarm probability.
+
+We refitted period, epoch, duration and fractional ingress to all TESS windows, with a separate depth per sector. We used a soft-$L_1$ loss with scale two in units of local scatter and took the larger of curvature and event-clustered errors. Omitting one sector at a time changed the periods by at most 0.88 and 0.21\,s. The times in Table~1 retain the full-frame image barycentric correction. Replacing it with a geocentric approximation in the target direction shifted the first December 2026 predictions by 56 and 20\,s in absolute value. This timing systematic is outside the quoted errors.
+\secx{4\quad Identification of the eclipsed star}
+We formed a difference image for each TESS event by applying the photometric weights, including the baseline subtraction, to the individual pixels. A circular Gaussian fitted to the mean difference image placed the source $2.2\arc$, $3.0\arc$ and $8.4\arc$ from \ta{} in sectors 26, 79 and 80. In sector 53 the centroid was closer to the companion. These offsets are comparable to the separation of the pair. For \tb{} the centroids lay within $3\arc$ of the target in six of seven withheld sectors. In sector 6, near the detector edge, the offset was $10.5\arc$.
+
+We measured the $G$ depth separately for each star (Fig.~2). Let $z_i$ denote the TESS trapezoid at a Gaia visit, normalised to unity at full depth, and $d_i=1-F_i/\widetilde F_{\rm out}$ the fractional deficit relative to the median flux outside transit. We estimated the depth from
+\[
+ \widehat d=\frac{\sum_i z_i d_i/\sigma_i^2}{\sum_i z_i^2/\sigma_i^2},
+ \qquad \sigma_{\widehat d}=\left(\sum_i z_i^2/\sigma_i^2\right)^{-1/2}.
+\]
+The sums include visits with $z_i>0.1$. We used the larger of the corrected flux error and 1.4826 times the median absolute out-of-transit deviation. This error estimate is conditional on the adopted baseline, shape and ephemeris.
+
+\fig{gaia-visits}{Individual Gaia $G$ measurements within one transit duration of the predicted centre. Shading marks first to fourth contact in the trapezoid model. The lines in the upper panels have the TESS shape with depth fitted to Gaia. Measurements at nearly equal phases may overlap.}
+
+All six in-transit visits to \ta{} were fainter than the median. Four of the six entered the initial ranking. Removing all cycles containing one of those four visits leaves a single measurement, 106\,min after mid-transit. The companion gave $-0.046\pm0.055$\% in $G$, but showed apparent depths of 0.65 and 1.36\% in the dispersed blue and red bands. Requiring nine clean CCDs and full windows left four target visits and a $G$ depth of $0.681\pm0.077$\%.
+
+For \tb{} the two deficits, 4\,min after and 42\,min before mid-transit, both contributed to target selection. The other two visits were brighter than the median and fell within 6\,min of predicted egress. The companion gives $-0.127\pm0.122$\%. Just one target visit survives the stricter CCD cut. Selection favours positive depths and quiet companions in both pairs. The formal errors in Table~1 omit this bias.
+\secx{4.1\quad Scan direction and comparison systems}
+For \tb{} the amplitude of the second harmonic of the Gaia image-fit statistic is 0.476, compared with 0.062 for the companion. Of 526 comparison stars in the same regional catalogue files within $1^\circ$, 0.5\,mag in $G$ and 0.3\,mag in $G_{\rm BP}-G_{\rm RP}$, 80 had equally large or larger amplitudes. The corresponding count for \ta{} was 53 of 86. The amplitude measures how the image fit varies with orientation. It does not measure the amplitude of a flux variation (Holl et al. 2023).
+
+We matched each photometric visit to a unique astrometric visit within 120\,s in both directions. We fitted a constant and $z_i$ to all matched visits and added sine and cosine terms first in $2\psi$ and then also in $4\psi$, where $\psi$ is the scan position angle. For the two targets, 142 and 99 visits remained. The depths (Fig.~3) changed from $0.627\pm0.073$ to $0.650\pm0.076$\% and from $1.031\pm0.170$ to $1.116\pm0.172$\%, respectively. Omitting each in-transit cycle in turn gave ranges of 0.617--0.669\% and 1.074--1.119\%. As a separate check, we compared each in-transit visit with the median of 6--37 out-of-transit visits to the same star within $10^\circ$ of the same orientation modulo $180^\circ$. All six deficits for \ta{} and the two central deficits for \tb{} retain their sign.
+
+\fig{host-test}{Depths at the TESS ephemerides for each target (filled circles) and visual companion (open squares). The first three estimates reuse the same Gaia visits. Error bars include a scale factor when the reduced $\chi^2$ exceeds unity. The final row uses ground-based data. Only $g$ contributed for \ta{}.}
+
+We applied the same depth estimator to two known planetary systems in our sample. We fixed the period, epoch and duration to the discovery solutions of Yee et al. (2023) and Lendl et al. (2019), and set ingress to 0.15 of the duration. In TOI-2803 the depth is $1.975\pm0.035$\% on A and $0.014\pm0.036$\% on B. In WASP-160 it is $-0.038\pm0.045$\% on A and $1.805\pm0.052$\% on B. We thus recover the published host in each case. Both pairs are wider and both signals deeper than those considered here. The controls were chosen with the answers known and do not calibrate the rate of incorrect assignments.
+\secx{4.2\quad Ground-based photometry}
+We used Zwicky Transient Facility (ZTF) DR24 photometry (Masci et al. 2019). For each field, detector channel and filter we selected up to 24 comparison stars from 125 nearby light curves, ranking them by out-of-transit scatter and excluding the target pair. We subtracted the median magnitude residual of the comparison stars on each exposure. We fitted the TESS template in flux units, taking the largest of the errors from propagation of the noise, clustering by cycle and the scatter at 500 displaced phases. The displaced windows overlap.
+
+For \ta{} we measured $-0.04\pm0.45$\% in $g$. The companion brightens by $0.82\pm0.39$\% at the predicted phases. The ratio of their normalised fluxes gives an apparent depth of $0.72\pm0.42$\% in 383 matched exposures. A change in the comparison star can thus account for the earlier suggestion of an eclipse in the differential photometry.
+
+For \tb{}, 15 of 1,175 exposures have $z_i>0.5$. All 15, spread over nine cycles, are fainter than the out-of-transit level. Fitting all exposures gives $1.33\pm0.23$\% for the target and $0.29\pm0.22$\% for the companion. Dividing the comparison stars into two disjoint sets gives $1.37\pm0.23$\% and $1.26\pm0.26$\% for the target. The target observations are common to both estimates. Omitting one cycle at a time changes the depth from 1.23 to 1.39\%.
+
+The apparent colour dependence is sensitive to the comparison. The ensemble depths in $g$ and $r$ are $0.91\pm0.29$\% and $1.84\pm0.34$\%. We paired exposures by field and filter with a unique match in both directions within 4\,s. We divided the target flux by that of the visual companion and normalised each series to its out-of-transit median. The depths then become $0.83\pm0.25$\% and $1.18\pm0.36$\%. The combined depth is $0.98\pm0.22$\% in 1,173 pairs (Table~4). The ratio falls in all 15 central exposures. Only five are in $r$. The passbands were sampled at different times, and these reductions share the same target data.
+\secx{4.3\quad Astrometric constraints on blended light}
+If a point source at offset $\boldsymbol{s}$ from the unresolved photocentre loses a fraction $d$ of the total light, the photocentre moves by $-d\boldsymbol{s}/(1-d)$. We fitted the projection of this shift on the Gaia scan direction, setting $d=\widehat d\,z_i$. We fitted two positions, two proper motions and a parallax simultaneously, using visits with at least four accepted along-scan measurements. We added a variance term estimated from residuals outside transit.
+
+Adding the offset reduced $\chi^2$ by 0.26 and 1.19, respectively. Circles centred at zero offset with radii 14.5 and 48.4\,mas enclose the respective joint 95\% ellipses in this linear model. Reducing the depth by 1.96 standard errors and adopting a within-day correlation of 0.5 increases the radii to 17.9 and 57.7\,mas. We lack a calibration of these ellipses as exclusion radii. A single-source image fit need not respond linearly to partially resolved light. A nearly coincident eclipsing binary would produce little photocentre motion even in the linear case.
+\secx{5\quad Constraints on the eclipsing body}
+\subx{Transit shape.}
+The conversion of a transit depth into a radius depends on the stellar parameters and limb darkening (Charbonneau et al. 2000). We fixed the ephemerides at their TESS values. We used \texttt{batman} (Kreidberg 2015) with a dark circular occulter on a circular orbit, stellar parameters from Table~1 and quadratic limb-darkening coefficients $(0.30,0.23)$ for TESS and $(0.41,0.20)$ for Gaia. We integrated the model over the TESS cadence and fitted a free light fraction in each sector. Assuming the Gaia $G$ source is a single star, we obtained radius ratios of 0.079 and 0.101 and impact parameters of 0.66 and 0.74. The corresponding radii, $1.39$ and $1.04\,\rj$, are illustrative. They inherit the selection bias in $G$, the adopted stellar radii and the assumption of no unresolved light.
+
+To test the latter assumption we fitted the TESS data alone, allowing the duration, impact parameter and dilution to vary at each trial radius ratio $k$ (Fig.~4). At $k=0.30$ the increase in $\chi^2$ is 20--29 for \ta{}, but only 0.8--1.8 for \tb{}. In the latter case the model with the fiducial limb darkening requires the eclipsed star to contribute 4.9--7.1\% of the aperture flux. This is a photometric degeneracy. We have not established that a specific stellar binary fits all passbands and spectra.
+
+\fig{shape}{Profile of $\Delta\chi^2$ for the TESS photometry relative to the best fit for each limb-darkening law. The solid, dashed and dotted curves use coefficient pairs (0.30, 0.23), (0.15, 0.15) and (0.50, 0.20). The vertical line marks $k=0.30$. The axes differ between panels. Correlated noise is omitted.}
+
+\subx{Alternating eclipses and secondary minima.}
+At the original ephemerides the even and odd depths in the withheld sectors were $3336\pm170$ and $3368\pm136$\,ppm for \ta{}, and $6240\pm410$ and $5936\pm443$\,ppm for \tb{}. At phase 0.5 we obtained $-8\pm78$ and $477\pm313$\,ppm, respectively. A subsequent search of all sectors in steps of 1/160 of a cycle, excluding phases within three durations of the primary, gave no positive depth above 2.61 times its error for the same template. These standard checks (Guerrero et al. 2021) have little sensitivity to a much shorter secondary eclipse or one hidden in the omitted interval.
+\secx{5.1\quad Radial velocities}
+For \ta{} we retained 68 of 69 Gaia epoch velocities on 37 observing days, requiring valid single-lined measurements with no outlier flag. At phase $\phi=(t-T_0)/P$, the model $v=\gamma-K\sin(2\pi\phi)$ gives $\gamma=-47.65\,\kms$ and a signed coefficient $K=-0.344\pm0.320\,\kms$, with $\chi^2=61.9$ for 66 degrees of freedom. The negative sign places the fitted variation opposite to the expected reflex motion. The velocity variation is consistent with zero (Fig.~5).
+
+For a uniform prior on $K\geq0$ and independent Gaussian errors, the circular solution gives $K_{95}=0.441\,\kms$. Assuming an edge-on orbit and the stellar mass in Table~1, we obtain $M_{95}=4.47\,\mj$. Omitting each observing day in turn gives 4.14--5.29\,$\mj$. To test the dependence on orbital shape we fixed inferior conjunction at $T_0$ for the measured period and stepped through eccentricity in increments of 0.01 and argument of periastron in increments of $2^\circ$. At each grid point we refitted $\gamma$ and $K$.
+\begin{table}[htbp]
+\caption{Sensitivity of the mass constraint for \ta{} at the measured period. Entries are maxima of conditional 95th percentiles. The velocity grid gives no weight to the relative likelihood of different orbits or to consistency with the transit duration.}
+\centering\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Eccentricity & Added noise ($\kms$) & Largest $M_{95}/\mj$\\
+\midrule
+$e=0$ & 0 & 4.47\\
+$0\leq e\leq0.3$ & 0 & 6.06\\
+$0\leq e\leq0.8$ & 0 & 11.28\\
+$0\leq e\leq0.8$ & 2 & 14.90\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\fig{velocities}{Left, Gaia radial velocities of \ta{} relative to the systemic velocity. The line is the unconstrained circular fit. Right, the envelope of the mass limits for added noise of 0 (solid), 1 (dashed) and 2\,$\kms$ (dotted) in quadrature. Points are joined to guide the eye.}
+
+Equal primary and secondary eclipses could yield a photometric period half the orbital period. At $2P$, either alternating set of events could mark inferior conjunction. For circular orbits with the published errors, placing conjunction at $T_0$ or $T_0+P$ gives $M_{95}=5.69$ or $13.79\,\mj$, respectively. With both choices, $e\leq0.8$ and $2\,\kms$ of added noise, the largest conditional limit is $22.87\,\mj$. This velocity-only test allows orbits that need not reproduce two equally spaced eclipses. All these constraints fail if the measured velocities trace a different star from the one being eclipsed.
+
+For \tb{} only three Gaia epoch velocities passed the same cuts. Their formal sensitivity to $K$ is $25.5\,\kms$. We therefore fitted the Ca\,\textsc{ii} triplet jointly in the 47 available epoch spectra. We allowed a linear continuum per visit, used a sum of two Gaussians for each line and imposed a common sinusoidal velocity. We adopted the largest of the formal, visit-clustered and day-clustered errors. We obtained $K=3.47\pm3.73\,\kms$. Signals injected into the residuals at 10 and 25\,$\kms$ were recovered at 10.08 and 23.74\,$\kms$. The separate lines give discrepant central values. The test is insensitive to the $0.136\,\kms$ expected for one Jupiter mass.
+
+Applied to 69 spectra of \ta{}, the same procedure gives $-0.45\pm0.51\,\kms$. This result and the catalogue velocities use the same photons.
+\secx{6\quad Discussion}
+For \ta{} the principal ambiguity in the TESS data is the identity of the eclipsed star. The image centroids alone would leave both stars under consideration. The six Gaia visits favour the brighter component. If that star is eclipsed, the velocity measurements disfavour a stellar companion in the tested orbits and the duration of ingress restricts the size of the occulter. If a fainter binary supplies the missing light, the velocities of the brighter component tell us little about the eclipse.
+
+For \tb{}, the matched ground-based exposures favour the slightly fainter component. The $r$ minus $g$ depth difference falls from 0.94 to 0.34 percentage points when we change the comparison stars. The present data give no secure evidence of a colour dependence. The TESS profile admits a wide range of radii and the spectra leave room for a stellar companion.
+
+The resolved $G$ depths set useful targets for high-resolution imaging. If an unresolved contaminant loses a fraction $f$ of its own flux, it must supply a fraction $d/f$ of the baseline flux. Its magnitude contrast with the remaining light would be
+\[
+   \Delta G=2.5\log_{10}\!\left[(f-d)/d\right].
+\]
+Even a total eclipse requires $\Delta G\leq5.47$ and 4.98\,mag for the two targets at the nominal depths, or 5.75 and 5.42\,mag if each depth is reduced by twice its quoted error. An eclipse removing half the contaminant's light requires contrasts of at most 4.71 and 4.22\,mag at the nominal depths. These limits apply within the Gaia source under additive, constant dilution. Comparison with an observed contrast curve in another band would require a colour model.
+
+On 3 December 2026 we searched within 3 arcmin of each target by position where available and by identifiers from the TESS Input Catalog and Gaia DR3. We found no match in the NASA Exoplanet Archive composite planet table, the ExoFOP TOI and community lists, DTARPS-S (Melton et al. 2024), the LEO sample (Kunimoto et al. 2025), the T16 tables (Roth et al. 2026) or the two ExoMiner++ releases (Martinho \& Valizadegan 2025a,b). Some surveys cover only the southern ecliptic hemisphere. A catalogue non-match cannot establish priority.
+
+\secx{7\quad Conclusions}
+The archival data establish two periodic dimmings and favour \ta{} and \tb{} over their respective visual companions. The former is the better target for a mass measurement. At the photometric period, a companion of one Jupiter mass would induce a circular semi-amplitude of about $99\,\mathrm{m\,s^{-1}}$ for an edge-on orbit. Spectra isolating \ta{} at opposite quadratures would test this prediction. For \tb{}, a complete two-colour light curve resolving the $14.36\arc$ pair would test whether the depth difference persists.
+
+For neither system have we estimated the relative frequencies of unresolved blends and transiting planets, as required for a statistical validation of the kind performed by Torres et al. (2015). We retain both signals as planet candidates.
+\secx{Data and code availability}
+The review material includes the initial ephemerides, full extracted time series for the withheld sectors, catalogue query logs, event and sector measurements, time series used for the fits, source identifiers, comparison-star lists and extraction code. The input images can be requested from \href{https://mast.stsci.edu/tesscut/docs/}{MAST TESScut} using the URLs in the pixel manifest. The discovery products are \href{https://doi.org/10.17909/610m-9474}{TGLC v1}. The Gaia epoch products are available through \href{https://gea.esac.esa.int/archive/}{the ESA archive} and the ground-based data through \href{https://irsa.ipac.caltech.edu/data/ZTF/docs/releases/dr24/}{IRSA ZTF DR24}. The review material has no public repository identifier at this stage.
+
+\newpage
+\secx{Acknowledgements}
+This work uses observations from ESA's Gaia mission processed by the Gaia Data Processing and Analysis Consortium (DPAC), supported by the national institutions participating in the Gaia Multilateral Agreement. We used the photometric uncertainty corrections provided by S. Ahmed and D. W. Evans. NASA's Science Mission Directorate funds TESS (Ricker et al. 2015). We used TESS data at the Mikulski Archive for Space Telescopes and Zwicky Transient Facility observations from Palomar Observatory processed at IPAC. We also used the NASA Exoplanet Archive and ExoFOP, operated by Caltech under contract with NASA.
+
+\subx{Use of generative AI.}
+OpenAI ChatGPT and Codex assisted with study design, archive queries, code, candidate selection, interpretation, figures, literature searches and drafting. The figures were plotted from archived measurements and fitted models. Checks included tests on synthetic data, prediction in withheld sectors, a comparison with two published systems, phase shifts, paired exposures, removal of individual sectors, cycles and observing days, and velocity injections. These checks test specific parts of the analysis. Independent human review of the code, references and conclusions remains pending.
+
+\secx{Appendix A\quad Individual sector tests}
+The predictions used for the first extraction were $T_{\rm c}=2758.362311+4.687371396\,N$ for \ta{} and $T_{\rm c}=2215.058662+3.099672136\,N$ for \tb{}, in BJD$_{\rm TDB}-2457000$ with integer $N$. The respective durations were 0.168223 and 0.093599\,d, with ingress fractions 0.1081 and 0.2100. The joint fits to Gaia and the discovery sectors were saved locally before the images listed below were retrieved. Use Table~1 for future transits.
+
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\captionof{table}{Tests at the original ephemerides. $n$ counts accepted transit windows. Positive $\Delta t$ denotes a later best-fitting centre. The last two columns give the angular distances from the difference-image centroid to the target and the visual companion.}
+\centering\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+TIC & Sector & $n$ & Depth (ppm) & $\Delta t$ (min) & Target ($\arc$) & Companion ($\arc$)\\
+\midrule
+364028341 & 26 & 1 & $3366\pm396$ & $+21.8$ & 2.2 & 5.1\\
+364028341 & 79 & 2 & $3532\pm186$ & $-12.1$ & 3.0 & 6.7\\
+364028341 & 80 & 5 & $3285\pm122$ & $-12.1$ & 8.4 & 13.3\\
+\midrule
+37442154 & 6 & 6 & $7003\pm1172$ & $-2.7$ & 10.5 & 13.5\\
+37442154 & 87 & 7 & $6658\pm829$ & $-4.0$ & 1.0 & 13.4\\
+37442154 & 98 & 13 & $7042\pm625$ & $-4.0$ & 0.5 & 13.9\\
+37442154 & 107 & 7 & $4667\pm846$ & $-13.5$ & 2.6 & 12.5\\
+37442154 & 108 & 7 & $5234\pm861$ & $-12.1$ & 1.7 & 16.1\\
+37442154 & 109 & 9 & $5995\pm620$ & $-6.7$ & 2.7 & 12.1\\
+37442154 & 110 & 8 & $5223\pm1360$ & $-18.9$ & 1.1 & 14.8\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\par\medskip
+The shifts maximise the response of a common template in steps of 1\% of its duration. We measured the depths before shifting. The offsets in the final columns are descriptive. No calibrated point-response function or centroid uncertainty is available from this fit.
+
+For each event we projected a unit-depth template through the local linear baseline fit. The event error is the out-of-transit scatter times the norm of the resulting flux weights. We combined depths by inverse variance with a floor of 0.55 times the median event error. We used the larger of the propagated error and the scatter of the weighted contributions, corrected by $n/(n-1)$ in variance for $n>1$. Phase controls repeat these steps on the same extracted light curves.
+
+\secx{Appendix B\quad Checks on the inferred host and companion}
+\noindent The choice of comparison star changes the measured depth in the southern pair. Table~4 gives the fits to the flux ratio in each band and to both bands together. We kept the TESS shape fixed throughout. The last column measures the effect of dropping a whole cycle from the depth fit, with the comparison ensemble and normalisation held fixed.
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\captionof{table}{ZTF target-to-companion flux ratios. $N$ counts matched exposures. The next two columns count exposures with $z_i>0.5$ and the cycles they sample. Depths and ranges are in per cent.}
+\centering\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+TIC & Filter & $N$ & Central & Cycles & Depth & Omit one cycle\\
+\midrule
+364028341 & $g$ & 383 & 12 & 11 & $0.72\pm0.42$ & 0.48--0.88\\
+37442154 & $g$ & 298 & 10 & 6 & $0.83\pm0.25$ & 0.77--0.92\\
+         & $r$ & 875 & 5 & 4 & $1.18\pm0.36$ & 0.93--1.34\\
+         & $g+r$ & 1,173 & 15 & 9 & $0.98\pm0.22$ & 0.87--1.06\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+
+\medskip
+The velocity test at twice the photometric period illustrates a separate ambiguity. In a circular orbit, changing the assumed conjunction by $P$ reverses the sign of the velocity template at $2P$. For \ta{}, the signed amplitudes are $-0.481$ and $+0.481\,\kms$, each with a standard error of $0.353\,\kms$. A prior restricted to positive amplitudes consequently gives different upper limits. Neither choice yields a significant velocity detection.
+
+\secx{References}
+{\small\setlength{\parskip}{1.3pt}
+\entry{https://doi.org/10.1088/0067-0049/197/1/3}{Buchhave, L. A., et al. 2011, ApJS, 197, 3}
+\entry{https://arxiv.org/abs/astro-ph/9911436}{Charbonneau, D., Brown, T. M., Latham, D. W., \& Mayor, M. 2000, ApJL, 529, L45}
+\entry{https://arxiv.org/abs/2101.05282}{El-Badry, K., Rix, H.-W., \& Heintz, T. M. 2021, MNRAS, 506, 2269}
+\entry{https://gea.esac.esa.int/archive/documentation/GDR4/}{ESA \& DPAC 2026, Gaia Data Release 4 Documentation, release 1.0}
+\entry{https://doi.org/10.3847/1538-4365/abefe1}{Guerrero, N. M., et al. 2021, ApJS, 254, 39}
+\entry{https://arxiv.org/abs/2301.03704}{Han, T., \& Brandt, T. D. 2023, AJ, 165, 71}
+\entry{https://doi.org/10.1051/0004-6361/202245353}{Holl, B., et al. 2023, A\&A, 674, A25}
+\entry{https://arxiv.org/abs/astro-ph/0206099}{Kov\'acs, G., Zucker, S., \& Mazeh, T. 2002, A\&A, 391, 369}
+\entry{https://arxiv.org/abs/1507.08285}{Kreidberg, L. 2015, PASP, 127, 1161}
+\entry{https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/170/280}{Kunimoto, M., et al. 2025, AJ, 170, 280}
+\entry{https://doi.org/10.1093/mnras/sty2667}{Lendl, M., et al. 2019, MNRAS, 482, 301}
+\entry{https://arxiv.org/abs/1902.01872}{Masci, F. J., et al. 2019, PASP, 131, 018003}
+\entry{https://doi.org/10.5281/zenodo.15466292}{Martinho, M., \& Valizadegan, H. 2025a, ExoMiner++ two-minute catalogues, Zenodo}
+\entry{https://doi.org/10.5281/zenodo.17707413}{Martinho, M., \& Valizadegan, H. 2025b, ExoMiner++ 2.0 vetting catalogues, Zenodo}
+\entry{https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/167/203}{Melton, E. J., et al. 2024, AJ, 167, 203}
+\entry{https://doi.org/10.1051/0004-6361/202244207}{Panahi, A., et al. 2022, A\&A, 667, A14}
+\entry{https://arxiv.org/abs/1406.0151}{Ricker, G. R., et al. 2015, JATIS, 1, 014003}
+\entry{https://doi.org/10.3847/1538-4365/ae5b6c}{Roth, J. T., et al. 2026, ApJS, 284, 19}
+\entry{https://doi.org/10.1088/0004-637X/800/2/99}{Torres, G., et al. 2015, ApJ, 800, 99}
+\entry{https://doi.org/10.3847/1538-4365/aca286}{Yee, S. W., et al. 2023, ApJS, 265, 1}\par}
+\end{document}

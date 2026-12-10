@@ -1,0 +1,23 @@
+{
+  "title": "Two Unreported TESS Transit Candidates in Wide Stellar Pairs: TIC 37442154 (Kai / HATS600-018) and TIC 364028341 (Biel) \u2014 Photometry, FEROS RV Reduction, and Manuscript",
+  "upload_type": "dataset",
+  "publication_date": "2026-12-10",
+  "version": "1.0.0",
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Jim\u00e9nez Alba, David",
+      "affiliation": "Independent Researcher, Spain"
+    }
+  ],
+  "keywords": [
+    "TESS",
+    "Gaia DR4",
+    "exoplanet candidates",
+    "FEROS",
+    "wide binaries",
+    "transit photometry",
+    "archival astronomy"
+  ]
+}
